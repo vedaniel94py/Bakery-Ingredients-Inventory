@@ -1,0 +1,119 @@
+# Ask the user to login by his username and password!
+print("Please login Mr_Baker!")
+# Create a dictionary of users and their passwords, who has access to inventory 
+users = {"daniel94":"1994","olga2001":"0231","victor90":"1234"}
+# Define a "login" function which contains a condition and loop, if user and password exists then access granted!
+# if not then looping until they will provide a right credentials!
+def login():
+    while True:
+        username = input("Enter your username: ")
+        password = input("Enter your password: ")
+        if username in users and users[username] == password:
+            print("Welcome to our ingredients inventory")
+            break
+        else:
+            print(f"Sorry Mr_Baker wrong username or password!")
+            print("Try again!")
+login()
+# Display the message for user's action! 
+print("What do you like to do?")
+# Make a dictionary of ingredients, where each number of ingredient is "string" datatype and the value is "tuple"
+inventory = {"01": ("Flour", "12kg"),
+    "02": ("Sugar", "10kg"), "03": ("Milk", "6litres"), "04": ("Eggs", "25units"), "05": ("Butter", "11kg")}
+# Define a function "add_ingredient" which collects the data about ingredients, like number,name, and quantity!
+def add_ingredient():
+    try:
+        new_ingredient = input("Enter your new ingredient number: ").strip()
+        if new_ingredient in inventory:
+            print("This ingredient already exists! Try adding a new one.")
+            return
+
+        name_of_ingredient = input("Please enter the name of the ingredient: ").strip()
+        quantity_of_ingredient = input("Enter the quantity of the new ingredient: ").strip()
+
+        inventory[new_ingredient] = (name_of_ingredient, quantity_of_ingredient)
+        print("Ingredient added successfully!")
+
+    except ValueError:
+        print(f"Error: Sorry {username} ,you need to add a valid ingredient!")
+        
+# Define a function "check_ingredient" which displays all the information about ingredients,
+# and if the inventory is empty user can see the notification!
+def check_ingredient():
+    if not inventory:
+        print("Sorry, no ingredients found!")
+        return
+
+    print("\nIngredient List:")
+    print("Number\t\tName\t\tQuantity")
+
+    for new_ingredient, details in inventory.items():
+        print(f"{new_ingredient}\t\t{details[0]}\t\t{details[1]}")
+
+# Define a function "update_ingredient" where user can introduce a new name of existing ingredient and his new quantity!
+def update_ingredient():
+    new_ingredient = input("Enter the ingredient to update: ").strip()
+    if new_ingredient in inventory:
+        name_of_ingredient, quantity_of_ingredient = inventory[new_ingredient]
+
+        updated_name = input(f"Enter updated name ({name_of_ingredient}): ").strip() or name_of_ingredient
+        updated_quantity = input(f"Enter updated quantity ({quantity_of_ingredient}): ").strip() or quantity_of_ingredient
+
+        try:
+            inventory[new_ingredient] = (updated_name, updated_quantity)
+            print("Ingredient updated successfully!")
+        except ValueError:
+            print("Error: Invalid input for update.")
+    else:
+        print("Ingredient not found in the list!")
+
+# Define a function "search_ingredient" where user can make a search about existing ingredient by his unique number,
+# and it shows all details about the ingredient!
+def search_ingredient():
+    new_ingredient = input("Enter the ingredient to search: ").strip()
+    if new_ingredient in inventory:
+        details = inventory[new_ingredient]
+        print(f"\nIngredient Found:\nNumber: {new_ingredient}\nName: {details[0]}\nQuantity: {details[1]}")
+    else:
+        print("Ingredient does not exist!")
+        
+# Define a function "delete_ingredient" where the user can delete an ingredient by its number,
+# and in notifies the user about ingredient already does not exist!
+def delete_ingredient():
+    new_ingredient = input("Enter the ingredient to delete: ").strip()
+    if new_ingredient in inventory:
+        del inventory[new_ingredient]
+        print("Ingredient deleted successfully!")
+    else:
+        print("Invalid ingredient. Not found!")
+
+# Define a function " ingredient_inventory" of the main menu where user can choose one of 6 options,
+# and it loops until the user will chose the "Exit" option !
+def ingredient_inventory():
+    while True:
+        print("\n--- Bakery Ingredient Inventory ---")
+        print("1. Add an ingredient")
+        print("2. Check ingredients")
+        print("3. Update an ingredient")
+        print("4. Search for an ingredient")
+        print("5. Delete an ingredient")
+        print("6. Exit inventory")
+
+        choice = input("Enter your choice (1-6): ").strip()
+        if choice == "1":
+            add_ingredient()
+        elif choice == "2":
+            check_ingredient()
+        elif choice == "3":
+            update_ingredient()
+        elif choice == "4":
+            search_ingredient()
+        elif choice == "5":
+            delete_ingredient()
+        elif choice == "6":
+            print(f"Exiting the inventory. Bye bye, {username}!")
+            break
+        else:
+            print("Invalid choice! Please enter a number between 1 and 6.")
+
+ingredient_inventory()
