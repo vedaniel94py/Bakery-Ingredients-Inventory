@@ -35,7 +35,7 @@ def add_ingredient():
         print("Ingredient added successfully!")
 
     except ValueError:
-        print(f"Error: Sorry {username} ,you need to add a valid ingredient!")
+        print(f"Error: Sorry Mr_Baker ,you need to add a valid ingredient!")
         
 # Define a function "check_ingredient" which displays all the information about ingredients,
 # and if the inventory is empty user can see the notification!
@@ -111,7 +111,7 @@ def ingredient_inventory():
         elif choice == "5":
             delete_ingredient()
         elif choice == "6":
-            print(f"Exiting the inventory. Bye bye, {username}!")
+            print(f"Exiting the inventory. Bye bye, Mr_Baker!")
             break
         else:
             print("Invalid choice! Please enter a number between 1 and 6.")
